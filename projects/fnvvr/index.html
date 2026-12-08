@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FNVVR Reborn — Fallout: New Vegas in VR</title>
+  <meta name="description" content="FNVVR Reborn is a VR mod for Fallout: New Vegas with motion controls, built into a fork of DXVK. Runs under Proton on Linux and on Windows.">
+  <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Limelight&family=Share+Tech+Mono&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <link rel="stylesheet" href="nv.css">
+  <meta property="og:title" content="FNVVR Reborn — Fallout: New Vegas in VR">
+  <meta property="og:description" content="Stereo rendering, motion controls, a Pip-Boy on your forearm and manual reloads. Built into a DXVK fork, runs on Linux and Windows.">
+  <meta property="og:type" content="website">
+</head>
+<body class="theme-nv">
+  <nav class="nav">
+    <div class="wrap">
+      <a class="brand" href="../../">df4l<span>_</span></a>
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#how" class="hide-sm">How it works</a>
+        <a href="#install">Install</a>
+        <a href="https://github.com/df4l/FNVVR">GitHub</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ================= HERO ================= -->
+  <header class="p-hero">
+    <div class="stars"></div>
+    <div class="sun"></div>
+    <svg class="scene" viewBox="0 0 1440 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <!-- far mesas -->
+      <path d="M0 170 L90 150 L160 152 L200 120 L310 118 L340 140 L470 146 L520 128 L600 130 L640 150 L760 156 L1440 150 L1440 260 L0 260 Z" fill="#6b2a1c" opacity=".75"/>
+      <!-- the Strip on the horizon, at the end of the road -->
+      <g transform="translate(-290 0)">
+      <g fill="#2a1216">
+        <rect x="900" y="118" width="14" height="42"/>
+        <rect x="918" y="104" width="18" height="56"/>
+        <rect x="940" y="126" width="12" height="34"/>
+        <rect x="958" y="96" width="22" height="64"/>
+        <!-- round casino tower with antenna -->
+        <rect x="1000" y="70" width="26" height="90"/>
+        <ellipse cx="1013" cy="70" rx="22" ry="8"/>
+        <rect x="1004" y="58" width="18" height="12"/>
+        <rect x="1012" y="20" width="2" height="40"/>
+        <rect x="1036" y="110" width="16" height="50"/>
+        <rect x="1056" y="122" width="20" height="38"/>
+        <rect x="1082" y="100" width="14" height="60"/>
+        <rect x="1100" y="128" width="24" height="32"/>
+      </g>
+      <g fill="#ffb642">
+        <rect x="1012" y="18" width="2" height="3" opacity=".9"/>
+        <rect x="1004" y="80" width="2" height="2"/><rect x="1012" y="92" width="2" height="2"/><rect x="1020" y="84" width="2" height="2"/>
+        <rect x="962" y="108" width="2" height="2"/><rect x="972" y="120" width="2" height="2"/>
+        <rect x="922" y="116" width="2" height="2"/><rect x="1086" y="112" width="2" height="2"/>
+      </g>
+      </g>
+      <!-- near desert -->
+      <path d="M0 200 L140 186 L260 196 L420 178 L560 192 L720 184 L880 196 L1040 182 L1200 194 L1440 180 L1440 260 L0 260 Z" fill="#2b1309"/>
+      <!-- road -->
+      <path d="M560 260 L700 190 L740 190 L980 260 Z" fill="#1a0b05"/>
+      <path d="M712 196 L728 196 L736 214 L704 214 Z M696 226 L744 226 L756 252 L684 252 Z" fill="#a8742a" opacity=".5"/>
+      <!-- utility poles -->
+      <g stroke="#1a0b05" stroke-width="4">
+        <path d="M300 200 V120 M282 132 H318"/>
+        <path d="M120 206 V96 M98 110 H142"/>
+      </g>
+      <path d="M142 110 Q220 128 318 132 M98 110 Q40 120 0 118" stroke="#1a0b05" stroke-width="1.5" fill="none"/>
+      <!-- joshua tree -->
+      <g stroke="#1a0b05" stroke-width="7" stroke-linecap="round" fill="none">
+        <path d="M1260 220 V160 M1260 180 L1236 160 V140 M1260 172 L1290 150 V128"/>
+      </g>
+    </svg>
+    <div class="wrap hero-copy">
+      <a class="release-pill" href="https://github.com/df4l/FNVVR/releases">
+        <span class="dot"></span>
+        Latest pre-release: <span data-gh="df4l/FNVVR:latest">v0.21.0</span>
+      </a>
+      <h1>FNVVR<span class="sub">REBORN</span></h1>
+      <p class="tagline">The Mojave, at full scale, in your hands.</p>
+      <p class="lede">A VR mod for <em>Fallout: New Vegas</em>, played with motion controllers: a weapon in your hand, a Pip-Boy on your forearm, magazines you swap and grenades you throw yourself. Built into a fork of DXVK, so it runs under Proton on Linux as well as on Windows.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://github.com/df4l/FNVVR/releases/latest">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>
+          Download
+        </a>
+        <a class="btn" href="https://github.com/df4l/FNVVR">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 00-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 015.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.4-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0012 .5z"/></svg>
+          Source code
+        </a>
+        <a class="btn" href="https://discord.gg/RgRVQ98jwn">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.3 4.4A19.8 19.8 0 0015.4 3l-.6 1.3a18.3 18.3 0 00-5.6 0L8.6 3a19.7 19.7 0 00-4.9 1.4C.6 9 .1 13.6.3 18.1a19.9 19.9 0 006 3l1.3-2.1a13 13 0 01-2-1l.5-.4a14.2 14.2 0 0012 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.8 19.8 0 006-3c.4-5.2-.7-9.7-3.6-13.7zM8.5 15.3c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4zm7 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4z"/></svg>
+          Discord
+        </a>
+      </div>
+
+    </div>
+  </header>
+  <div class="stats-band">
+    <div class="wrap">
+      <div class="stats">
+        <div class="stat"><div class="num" data-gh="df4l/FNVVR:stars">66</div><div class="label">GitHub stars</div></div>
+        <div class="stat"><div class="num" data-gh="df4l/FNVVR:downloads">2,493</div><div class="label">downloads</div></div>
+        <div class="stat"><div class="num" data-gh="df4l/FNVVR:releases">22</div><div class="label">releases in 6 weeks</div></div>
+        <div class="stat"><div class="num">100k+</div><div class="label">lines of VR code</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= FEATURES ================= -->
+  <section id="features">
+    <div class="wrap">
+      <p class="eyebrow">Features</p>
+      <h2>Not a flat game on a big screen.</h2>
+      <p class="lede">Every system the game drives through a gamepad (aiming, reloading, menus, the Pip-Boy, the mini-games) was taken apart and rebuilt to be done with your hands.</p>
+
+      <div class="feature-groups">
+        <div class="fgroup reveal">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9a2 2 0 012-2h14a2 2 0 012 2v6a2 2 0 01-2 2h-4l-2-2.5h-2L9 17H5a2 2 0 01-2-2z"/><circle cx="8" cy="12" r="1.6"/><circle cx="16" cy="12" r="1.6"/></svg></div>
+          <h3>Seeing the game</h3>
+          <ul>
+            <li><strong>True stereo rendering</strong>: a full frame per eye, from the headset's pose, field of view and resolution.</li>
+            <li><strong>Split HUD</strong>: health, compass, AP and ammo on the back of your right hand; prompts above your fingertip.</li>
+            <li><strong>Real scopes</strong>: a magnified lens on the weapon with its own reticle, plus binoculars.</li>
+            <li>Menus, dialogues and terminals on panels, driven by laser pointers.</li>
+            <li>Eye-tracked <strong>foveated rendering</strong> on headsets that support it.</li>
+          </ul>
+        </div>
+
+        <div class="fgroup reveal">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 11V6a2 2 0 00-4 0v5M14 10V4a2 2 0 00-4 0v6M10 10.5V6a2 2 0 00-4 0v8a8 8 0 0016 0v-3a2 2 0 00-4 0"/></svg></div>
+          <h3>Using your hands</h3>
+          <ul>
+            <li>The weapon <strong>in your hand</strong>, shooting where it points, with a two-handed grip.</li>
+            <li><strong>Pip-Boy on your left forearm</strong>: look at it to open it.</li>
+            <li><strong>Manual reload</strong> for every weapon type: magazines, cells, slides, shells, revolvers, launchers.</li>
+            <li>Melee by swinging, blocking across your face, power attacks. Punch with your fists.</li>
+            <li>Grenades armed and <strong>thrown with your arm</strong>. Grab, push and throw objects.</li>
+            <li>Holsters at the hip and shoulder, a quick wheel, finger tracking.</li>
+          </ul>
+        </div>
+
+        <div class="fgroup reveal">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4M7 9h4M7 12h7"/></svg></div>
+          <h3>Playing</h3>
+          <ul>
+            <li>Seated, standing or <strong>room-scale</strong>; real crouching to sneak; snap or smooth turning.</li>
+            <li><strong>Mini-games in the room</strong>: lockpicking, Caravan, slot machines with a lever you pull, terminals.</li>
+            <li>The game's console on an in-world terminal.</li>
+            <li>English and French, with the game's tutorials rewritten for VR controls.</li>
+            <li>Compatible with xNVSE and ~25 of its plugins. None required.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= HIGHLIGHTS ================= -->
+  <section style="padding-top: 0;">
+    <div class="wrap">
+      <div class="highlight reveal">
+        <div class="hl-text">
+          <p class="eyebrow">Interface</p>
+          <h2>A HUD you wear.</h2>
+          <p>The flat HUD is cut apart and each piece is anchored where it makes sense. Turn your right wrist to read health, compass, action points and ammo. The interaction prompt floats above the fingertip of the hand nearest the object. Messages and XP stay in a quiet row at the edge of your view.</p>
+          <p>The Pip-Boy is a screen strapped to your forearm, with adjustable size and angle so it faces your eyes without twisting your wrist.</p>
+        </div>
+        <div class="hl-visual" aria-hidden="true">
+          <svg viewBox="0 0 400 300" fill="none">
+            <defs>
+              <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb642" stop-opacity=".25"/><stop offset="1" stop-color="#ffb642" stop-opacity=".04"/></linearGradient>
+            </defs>
+            <!-- forearm -->
+            <path d="M40 250 L250 150 L290 190 L80 290 Z" fill="#1c1408" stroke="#5a4019"/>
+            <!-- pipboy -->
+            <g transform="rotate(-25 175 200)">
+              <rect x="120" y="165" width="120" height="74" rx="8" fill="#120d06" stroke="#a8742a" stroke-width="2"/>
+              <rect x="130" y="174" width="100" height="56" rx="4" fill="url(#g1)"/>
+              <path d="M138 186h40M138 196h62M138 206h30M138 216h52" stroke="#ffb642" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+            </g>
+            <!-- wrist hud panel -->
+            <g opacity=".95">
+              <rect x="230" y="40" width="140" height="64" rx="6" fill="#120d06" stroke="#a8742a"/>
+              <rect x="244" y="54" width="70" height="7" rx="3" fill="#ffb642"/>
+              <rect x="244" y="54" width="100" height="7" rx="3" stroke="#a8742a"/>
+              <path d="M244 76h112" stroke="#a8742a"/>
+              <path d="M262 72v8M280 72v8M298 70v12M316 72v8M334 72v8" stroke="#ffb642"/>
+              <text x="244" y="97" font-family="monospace" font-size="11" fill="#d9a663">AP 72   24/24</text>
+              <path d="M300 104 L292 140" stroke="#a8742a" stroke-dasharray="3 4"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <div class="highlight rev reveal">
+        <div class="hl-text">
+          <p class="eyebrow">Weapons</p>
+          <h2>Reload like you mean it.</h2>
+          <p>Every weapon class in the game has a hand-driven reload: drop the magazine, pull a fresh one from your belt, seat it, rack the slide. Shotgun shells go in one at a time. Revolvers swing open. Energy weapons take a cell.</p>
+          <p>Scopes are real magnified lenses rendered from the weapon, with the game's own reticles decoded from its archives, so you can bring one to your eye and keep the world sharp around it.</p>
+        </div>
+        <div class="hl-visual" aria-hidden="true">
+          <svg viewBox="0 0 400 300" fill="none">
+            <!-- pistol silhouette -->
+            <path d="M70 110 h210 v30 h-120 l-14 80 h-46 l14 -80 h-44 z" fill="#1c1408" stroke="#5a4019" stroke-width="2"/>
+            <rect x="280" y="116" width="40" height="12" rx="2" fill="#1c1408" stroke="#5a4019"/>
+            <!-- magazine dropping -->
+            <g>
+              <rect x="122" y="196" width="30" height="62" rx="3" fill="#120d06" stroke="#a8742a" stroke-width="2" transform="rotate(8 137 227)"/>
+              <path d="M137 168 v18" stroke="#ffb642" stroke-width="2" stroke-dasharray="3 4"/>
+              <path d="M131 180 l6 8 6 -8" stroke="#ffb642" stroke-width="2"/>
+            </g>
+            <!-- scope lens -->
+            <circle cx="300" cy="200" r="58" fill="#0b0804" stroke="#a8742a" stroke-width="2"/>
+            <circle cx="300" cy="200" r="58" fill="url(#g1)"/>
+            <path d="M300 150v38M300 212v38M250 200h38M312 200h38" stroke="#ffb642" stroke-width="1.5"/>
+            <circle cx="300" cy="200" r="3" fill="#ffb642"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="highlight reveal">
+        <div class="hl-text">
+          <p class="eyebrow">Performance</p>
+          <h2>Two eyes, one 2010 engine.</h2>
+          <p>Gamebryo was never meant to draw a scene twice per frame at 90 Hz. FNVVR patches hundreds of the engine's hot paths with faster, bit-identical versions, moves frame hand-off to its own thread, and adds a performance mode that watches CPU and GPU time and trades draw distance or resolution before the headset has to reproject.</p>
+          <p>When the game thread is the bottleneck, the right eye can be replayed from the left eye's recorded draw commands instead of running the renderer twice.</p>
+        </div>
+        <div class="hl-visual" aria-hidden="true">
+          <svg viewBox="0 0 400 300" fill="none">
+            <path d="M40 250 H370" stroke="#5a4019"/>
+            <path d="M40 40 V250" stroke="#5a4019"/>
+            <path d="M40 110 H370" stroke="#a8742a" stroke-dasharray="4 5" opacity=".6"/>
+            <text x="300" y="102" font-family="monospace" font-size="11" fill="#8f6a3a">11.1 ms</text>
+            <!-- before: spiky -->
+            <path d="M40 160 L70 120 L95 175 L120 70 L140 150 L165 90 L185 165" stroke="#8f6a3a" stroke-width="2"/>
+            <!-- after: smooth under budget -->
+            <path d="M185 165 L215 170 L245 160 L275 168 L305 158 L335 166 L370 162" stroke="#ffb642" stroke-width="2.5"/>
+            <circle cx="185" cy="165" r="4" fill="#ffb642"/>
+            <text x="56" y="272" font-family="monospace" font-size="11" fill="#8f6a3a">stock</text>
+            <text x="250" y="272" font-family="monospace" font-size="11" fill="#ffb642">patched</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= HOW IT WORKS ================= -->
+  <section id="how" style="background: var(--bg-sunken); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);">
+    <div class="wrap">
+      <p class="eyebrow">How it works</p>
+      <h2>VR inside the graphics translation layer.</h2>
+      <p class="lede">The original FNVVR was Windows-only: it shared frames between the game's Direct3D 9Ex surface and a Direct3D 11 VR pipeline, an interop that doesn't exist under Wine or Proton. Reborn takes a different route: the whole VR layer lives inside a fork of <a href="https://github.com/doitsujin/dxvk">DXVK</a>, the library that translates Direct3D 9 to Vulkan, and eye images go to the VR runtime as Vulkan images.</p>
+
+      <div class="pipeline reveal">
+        <div class="pipe-step">
+          <div class="k">Game</div>
+          <div class="v">FalloutNV.exe</div>
+          <div class="d">32-bit Direct3D 9, logic hooked at known engine addresses.</div>
+        </div>
+        <div class="pipe-step core">
+          <div class="k">d3d9.dll</div>
+          <div class="v">DXVK fork + VR layer</div>
+          <div class="d">Stereo renderer, panels, input, hand physics, engine patches.</div>
+        </div>
+        <div class="pipe-step">
+          <div class="k">Translation</div>
+          <div class="v">Vulkan</div>
+          <div class="d">Eye textures are Vulkan images on DXVK's own device.</div>
+        </div>
+        <div class="pipe-step">
+          <div class="k">Runtime</div>
+          <div class="v">OpenVR</div>
+          <div class="d">Eyes submitted directly, menus and HUD as overlays.</div>
+        </div>
+        <div class="pipe-step">
+          <div class="k">Device</div>
+          <div class="v">Headset</div>
+          <div class="d">Quest (Link / Steam Link), Steam Frame, any SteamVR HMD.</div>
+        </div>
+      </div>
+
+      <div class="arch-notes reveal">
+        <div>
+          <h3>One DLL, drop-in</h3>
+          <p>The output is a single 32-bit <code>d3d9.dll</code> the game loads in place of the stock one. Under Proton, Wine or Windows.</p>
+        </div>
+        <div>
+          <h3>Backend abstraction</h3>
+          <p>Game-facing code only talks to <code>IVRBackend</code>. An emulator backend runs without a headset for development and automated tests.</p>
+        </div>
+        <div>
+          <h3>Reverse-engineered, not guessed</h3>
+          <p>Every engine address is documented against the Steam build, and every patch is verified against the original bytes and skipped if another plugin got there first.</p>
+        </div>
+        <div>
+          <h3>Stays mergeable</h3>
+          <p>Hooks into upstream DXVK are small and local; the fork is stripped of D3D8/10/11 and DXGI to keep only what the game needs.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CHANGELOG ================= -->
+  <section id="changelog">
+    <div class="wrap">
+      <p class="eyebrow">Recent releases</p>
+      <h2>Shipping every few days.</h2>
+      <p class="lede">Every change that needs a headset is checked by hand before it's merged. A selection from the latest releases:</p>
+
+      <div class="changelog">
+        <div class="cl-item reveal">
+          <div><div class="ver">v0.21.0</div><div class="date">2026-11-22</div></div>
+          <ul>
+            <li><strong>Performance mode</strong>: adapts fade distances, reflections and render scale until frames fit, and remembers where it settled per headset.</li>
+            <li><strong>Right eye replayed</strong> from the left eye's commands when the CPU is the limit.</li>
+            <li>Per-eye occlusion culling, threaded frame submission, hands while swimming.</li>
+          </ul>
+        </div>
+        <div class="cl-item reveal">
+          <div><div class="ver">v0.20.0</div><div class="date">2026-11-18</div></div>
+          <ul>
+            <li><strong>Water reflections</strong> lined up with the headset's asymmetric eye projection.</li>
+            <li>Per-frame work no longer repeated for the right eye and scope lens.</li>
+            <li>Foveation map kept through small drifts: from 43,772 rebuilds per session to 2.</li>
+            <li>Pip-Boy angle setting, breath meter underwater, companion wheel with lasers.</li>
+          </ul>
+        </div>
+      </div>
+      <p style="margin-top: 24px;"><a href="https://github.com/df4l/FNVVR/blob/master/CHANGELOG.md">Full changelog →</a></p>
+    </div>
+  </section>
+
+  <!-- ================= INSTALL ================= -->
+  <section id="install" style="padding-top: 0;">
+    <div class="wrap">
+      <p class="eyebrow">Install</p>
+      <h2>Three steps.</h2>
+
+      <div class="install">
+        <div>
+          <ol class="steps">
+            <li>Download the latest <a href="https://github.com/df4l/FNVVR/releases">release</a> and copy <code>d3d9.dll</code>, <code>openvr_api.dll</code>, <code>dxvk.conf</code> and the <code>fnvvr/</code> folder next to <code>FalloutNV.exe</code>.</li>
+            <li><strong>Linux only:</strong> set the Steam launch options to <code>WINEDLLOVERRIDES="d3d9=n,b" %command%</code>.</li>
+            <li>Start SteamVR with your headset connected, then launch the game from Steam. Fine-tune everything in <strong>Settings › VR</strong>.</li>
+          </ol>
+          <div class="req">
+            <div>Fallout: New Vegas, Steam version</div>
+            <div>SteamVR and a Vulkan-capable GPU</div>
+            <div>Oculus Touch (Quest) or Steam Frame controllers</div>
+            <div>Linux: Proton Experimental</div>
+          </div>
+        </div>
+        <div class="terminal">
+          <div class="bar"><i></i><i></i><i></i><span>build from source</span></div>
+<pre><span class="c"># Arch: pacman -S mingw-w64-gcc meson</span>
+<span class="p">$</span> git clone https://github.com/df4l/FNVVR
+<span class="p">$</span> cd FNVVR
+<span class="p">$</span> git submodule update --init --recursive
+<span class="p">$</span> meson setup --cross-file build-win32.txt \
+    --buildtype release build.32
+<span class="p">$</span> ninja -C build.32
+<span class="c"># → build.32/src/d3d9/d3d9.dll</span>
+
+<span class="c"># VR unit tests, no GPU or Wine needed</span>
+<span class="p">$</span> meson test -C build.32</pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CTA ================= -->
+  <section style="padding-top: 0;">
+    <div class="wrap">
+      <div class="cta reveal">
+        <h2>Come test it.</h2>
+        <p class="lede">Bug reports, suggestions and testing happen on Discord. Bring a log and a headset.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://discord.gg/RgRVQ98jwn">Join the Discord</a>
+          <a class="btn" href="https://github.com/df4l/FNVVR/issues">Open an issue</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="wrap">
+      <span><a href="../../">← All projects</a></span>
+      <span>FNVVR Reborn is a fan project, not affiliated with Bethesda. Built on <a href="https://github.com/doitsujin/dxvk">DXVK</a> and <a href="https://github.com/ValveSoftware/openvr">OpenVR</a>.</span>
+    </div>
+  </footer>
+
+  <script src="../../assets/js/site.js" defer></script>
+</body>
+</html>
